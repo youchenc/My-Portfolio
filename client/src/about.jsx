@@ -32,6 +32,7 @@ function About() {
             especially in areas such as healthcare data, web applications,
             visualization, and AI.
           </p>
+          <p><a href="/public/Resume_YC.pdf" target="_blank" rel="noopener noreferrer">See My Resume</a></p>
         </div>
 
         <div className="info-card">

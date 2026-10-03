@@ -226,6 +226,11 @@ a {
   color: #505a66;
 }
 
+.about-grid a {
+  font-size: 18px;
+  color: #6d5dfc;
+}
+
 .info-card,
 .contact-card {
   padding: 35px;
