@@ -1,0 +1,17 @@
+#Ignore specific files
+node_modules/
+.env
+.env.*
+
+#Ignore except for .env.example
+!.env.example
+
+#Ignore entire folders
+dist/
+build/
+coverage/
+
+#Ignore specific file types
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
