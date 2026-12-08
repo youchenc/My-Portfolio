@@ -13,9 +13,9 @@ dns.setServers(["8.8.8.8"]);
 //Contact data
 const contacts = [
   {
-    firstname: "Youchen",
-    lastname: "Cheng",
+    name: "Youchen Cheng",
     email: "chengyouchen2@gmail.com",
+    message: "Portfolio contact",
   },
 ];
 
@@ -43,28 +43,36 @@ const educations = [
 const projects = [
   {
     title: "Grandma's Kitchen",
-    firstname: "Youchen",
-    lastname: "Cheng",
-    email: "chengyouchen2@gmail.com",
-    completion: new Date("2026-08-21"),
-    description: "A web project using HTML, CSS, and JavaScript, with search functionality and a focus on creating a practical user experience.",
+    category: "Web Development",
+    image: "/MyProjects/grandmas_kitchen.png",
+    description:
+      "A web project using HTML, CSS, and JavaScript, with search functionality and a focus on creating a practical user experience.",
+    tags: ["HTML", "CSS", "JavaScript"],
   },
   {
     title: "Ontario Health Data Visualization",
-    firstname: "Youchen",
-    lastname: "Cheng",
-    email: "chengyouchen2@gmail.com",
-    completion: new Date("2026-08-21"),
-    description: "A Tableau project exploring nursing data in Ontario, including regional comparisons, nurse types, age groups, gender, and yearly trends.",
+    category: "Data Visualization",
+    image: "/MyProjects/ontario_health_data.png",
+    description:
+      "A Tableau project exploring nursing data in Ontario, including regional comparisons, nurse types, age groups, gender, and yearly trends.",
+    tags: ["Tableau", "Healthcare Data", "Visualization"],
   },
   {
     title: "AI in Canadian Healthcare",
-    firstname: "Youchen",
-    lastname: "Cheng",
-    email: "chengyouchen2@gmail.com",
-    completion: new Date("2026-08-21"),
-    description: "Academic research exploring how AI can support clinical decision-making and healthcare workflows in Canada.",
+    category: "AI / Healthcare",
+    image: "/MyProjects/ai_in_canadian_healthcare.png",
+    description:
+      "Academic research exploring how AI can support clinical decision-making and healthcare workflows in Canada.",
+    tags: ["AI", "Healthcare", "Research"],
   },
+  {
+    title: "More Projects Coming",
+    category: "Programming",
+    image: "/MyProjects/upload_later.png",
+    description:
+      "This space is ready for future React, Python, C#, database, networking, and other school projects.",
+    tags: ["React", "Python", "C#", "Database"],
+  }
 ];
 
 //User data

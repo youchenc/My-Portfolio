@@ -12,8 +12,8 @@ router.param("contactId", contactCtrl.contactByID);
 router
   .route("/api/contacts/:contactId")
   .get(authCtrl.requireSignin, authCtrl.hasAuthorization, contactCtrl.read)
-  .put(authCtrl.requireSignin, authCtrl.hasAuthorization, contactCtrl.update)
-  .delete(authCtrl.requireSignin, authCtrl.hasAuthorization, contactCtrl.remove);
+  .put(authCtrl.requireSignin, authCtrl.hasAuthorization, authCtrl.isAdmin, contactCtrl.update)
+  .delete(authCtrl.requireSignin, authCtrl.hasAuthorization, authCtrl.isAdmin, contactCtrl.remove);
 
 // Create a contact
 router.route("/api/contacts").post(contactCtrl.create);

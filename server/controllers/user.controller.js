@@ -2,7 +2,11 @@ import User from "../models/user.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "./error.controller.js";
 const create = async (req, res) => {
-  const user = new User(req.body);
+  const user = new User({
+    name: req.body.name,
+    email: req.body.email,
+    password: req.body.password,
+  });
   try {
     await user.save();
     return res.status(200).json({
@@ -82,4 +86,13 @@ const removeAll = async (req, res) => {
     });
   }
 };
-export default { create, userByID, read, list, remove, update, removeAll };
+const isAdmin = (req, res, next)=>{
+    const isAdmin = req.profile && req.profile.admin;
+    if (!isAdmin){
+        return res.status("403").json({
+            error:"user is not an Admin",
+        });    
+    }
+    next();
+};
+export default { create, userByID, read, list, remove, update, removeAll, isAdmin };

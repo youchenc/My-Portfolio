@@ -20,19 +20,6 @@ a {
   text-decoration: none;
 }
 
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 7%;
-  background: rgba(247, 248, 250, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e5e7eb;
-}
-
 .profile-image {
   width: 165px;
   height: 165px;
@@ -60,17 +47,6 @@ a {
   place-items: center;
   border-radius: 12px;
   font-weight: 800;
-}
-
-.nav-links {
-  display: flex;
-  gap: 24px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.nav-links a:hover {
-  color: #6d5dfc;
 }
 
 .hero {
@@ -249,7 +225,8 @@ a {
 }
 
 .timeline {
-  max-width: 850px;
+  display: flex;
+  flex-direction: column;
 }
 
 .timeline-item {
@@ -476,10 +453,6 @@ footer {
 }
 
 @media (max-width: 850px) {
-  .nav-links {
-    display: none;
-  }
-
   .hero,
   .about-grid,
   .projects-grid {
