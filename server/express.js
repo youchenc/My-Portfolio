@@ -11,19 +11,25 @@ import projectRoutes from "./routes/project.routes.js";
 import educationRoutes from "./routes/education.routes.js";
 
 const app = express();
+
+app.use(cors({
+  origin: process.env.CLIENT_URL || "http://localhost:5173",
+  credentials: true,
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use("/", userRoutes);
-app.use("/", cantactRoutes);
-app.use("/", projectRoutes);
-app.use("/", educationRoutes);
-app.use("/", authRoutes);
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(compress());
 app.use(helmet());
-app.use(cors());
+
+app.use("/", userRoutes);
+app.use("/", cantactRoutes);
+app.use("/", projectRoutes);
+app.use("/", educationRoutes);
+app.use("/", authRoutes);
 
 app.use((err, req, res, next) => {
   if (err.name === "UnauthorizedError") {
