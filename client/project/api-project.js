@@ -1,4 +1,6 @@
-const API_BASE = "/api/projects";
+const API_BASE = import.meta.env.DEV
+  ? "/api/projects"
+  : `${import.meta.env.VITE_API_URL}/api/projects`;
 
 const handleResponse = async (response) => {
   try {
