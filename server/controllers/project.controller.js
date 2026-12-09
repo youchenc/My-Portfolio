@@ -17,7 +17,7 @@ const create = async (req, res) => {
 const list = async (req, res) => {
   try {
     let projects = await Project.find().select(
-      "title description firstname lastname email completion"
+      "title category image description tags"
     );
     res.json(projects);
   } catch (err) {

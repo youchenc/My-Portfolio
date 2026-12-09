@@ -6,31 +6,26 @@ const ProjectSchema = new mongoose.Schema({
     trim: true,
     required: "Project title is required",
   },
-  firstname: {
+  category: {
     type: String,
     trim: true,
-    required: "First name is required",
+    required: "Category is required",
   },
-  lastname: {
+  image: {
     type: String,
     trim: true,
-    required: "Last name is required",
-  },
-  email: {
-    type: String,
-    trim: true,
-    match: [/.+\@.+\..+/, "Please fill a valid email address"],
-    required: "Email is required",
-  },
-  completion: {
-    type: Date,
-    required: "Completion date is required",
+    required: "Image string is required",
   },
   description: {
     type: String,
     trim: true,
     required: "Description is required",
   },
+  tags: {
+    type: [String],
+    default: [],
+    required: "Tags are required",
+  }
 });
 
 export default mongoose.model("Project", ProjectSchema);

@@ -12,7 +12,7 @@ router.param("userId", userCtrl.userByID);
 router
   .route("/api/users/:userId")
   .get(authCtrl.requireSignin, authCtrl.hasAuthorization, userCtrl.read)
-  .put(authCtrl.requireSignin, authCtrl.hasAuthorization, userCtrl.update)
+  .put(authCtrl.requireSignin, authCtrl.hasAuthorization, authCtrl.isAdmin, userCtrl.update)
   .delete(authCtrl.requireSignin, authCtrl.hasAuthorization, userCtrl.remove);
 
 // Create a contact

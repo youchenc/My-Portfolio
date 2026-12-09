@@ -16,7 +16,7 @@ const create = async (req, res) => {
 };
 const list = async (req, res) => {
   try {
-    let contacts = await Contact.find().select("email firstname lastname");
+    let contacts = await Contact.find().select("email name message");
     res.json(contacts);
   } catch (err) {
     return res.status(400).json({

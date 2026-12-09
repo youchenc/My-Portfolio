@@ -1,5 +1,13 @@
   import React, { useState } from "react";
-  import { useNavigate } from "react-router-dom";
+  import {
+    Button,
+    Dialog,
+    DialogTitle,
+    DialogContent,
+    DialogContentText,
+    DialogActions,
+  } from "@mui/material";
+  import { create } from "../contact/api-contact.js";
 
   function Contact() {
   //Variable to hold form data
@@ -7,23 +15,38 @@
     name: "",
     email: "",
     message: "",
+    error: "",
   });
 
+  const [open, setOpen] = useState(false);
+  
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prevFormData) => ({ ...prevFormData, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    alert(
-      `Name: ${formData.name}, Email: ${formData.email}, Message: ${formData.message}`
-    );
-
-    navigate("/");
+  const handleClose = () => {
+    setOpen(false);
   };
 
-  const navigate = useNavigate();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setFormData((previous) => ({ ...previous, error: "" }));
+
+    const contact = {
+      name: formData.name,
+      email: formData.email,
+      message: formData.message,
+    };
+
+    try {
+      await create(contact);
+      setFormData({ name: "", email: "", message: "", error: "" });
+      setOpen(true);
+    } catch (error) {
+      setFormData((previous) => ({ ...previous, error: error.message }));
+    }
+  };
 
   return (
     <section id="contact" className="section contact">
@@ -36,12 +59,11 @@
         </p>
       </div>
 
-
-
       <div className="contact-card">
         <p>Get in touch with me!</p>
 
     <form onSubmit={handleSubmit} className="multiple">
+      {formData.error && <p role="alert">{formData.error}</p>}
       <label className="multiple__text" htmlFor="name">
         Name
       </label>
@@ -52,6 +74,7 @@
         name="name"
         value={formData.name}
         onChange={handleChange}
+        required
       />
       <label className="multiple__text" htmlFor="email">
         Email
@@ -63,6 +86,7 @@
         name="email"
         value={formData.email}
         onChange={handleChange}
+        required
       />
       <label className="multiple__text" htmlFor="message">
         Message
@@ -73,6 +97,7 @@
         name="message"
         value={formData.message}
         onChange={handleChange}
+        required
       />
       <button className="multiple__button" type="submit">
         Submit
@@ -80,8 +105,6 @@
     </form>
 
       </div>
-
-
 
       <div className="contact-card">
 
@@ -93,6 +116,20 @@
           <a href="https://www.linkedin.com/in/youchen-c-4327233b8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
+
+    <Dialog open={open} onClose={handleClose}>
+        <DialogTitle>Message Sent</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Thank you for reaching out! Your message has been submitted.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button color="primary" autoFocus variant="contained" onClick={handleClose}>
+            OK
+          </Button>
+        </DialogActions>
+      </Dialog>
     </section>
   );
 }
