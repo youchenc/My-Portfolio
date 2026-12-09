@@ -33,11 +33,17 @@ const create = async (user) => {
   }
 };
 
-const list = async (signal) => {
+const list = async (signal, token) => {
   try {
     const response = await fetch(API_BASE, {
       method: "GET",
       signal,
+      headers: token
+        ? {
+            Accept: "application/json",
+            Authorization: `Bearer ${token}`,
+          }
+        : { Accept: "application/json" },
     });
     return await handleResponse(response);
   } catch (err) {

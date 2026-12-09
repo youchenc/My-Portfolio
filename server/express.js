@@ -6,7 +6,7 @@ import cors from "cors";
 import helmet from "helmet";
 import userRoutes from "./routes/user.routes.js";
 import authRoutes from "./routes/auth.routes.js";
-import cantactRoutes from "./routes/contact.routes.js";
+import contactRoutes from "./routes/contact.routes.js";
 import projectRoutes from "./routes/project.routes.js";
 import educationRoutes from "./routes/education.routes.js";
 
@@ -26,7 +26,7 @@ app.use(compress());
 app.use(helmet());
 
 app.use("/", userRoutes);
-app.use("/", cantactRoutes);
+app.use("/", contactRoutes);
 app.use("/", projectRoutes);
 app.use("/", educationRoutes);
 app.use("/", authRoutes);
