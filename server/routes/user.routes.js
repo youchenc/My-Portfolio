@@ -3,8 +3,8 @@ import userCtrl from "../controllers/user.controller.js";
 import authCtrl from "../controllers/auth.controller.js";
 const router = express.Router();
 
-// Read all contacts
-router.route("/api/users").get(userCtrl.list);
+// Read all users (admin only)
+router.route("/api/users").get(authCtrl.requireSignin, authCtrl.isAdmin, userCtrl.list);
 
 // Find contact by ID
 router.param("userId", userCtrl.userByID);

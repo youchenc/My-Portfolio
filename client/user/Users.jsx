@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import { list } from "./api-user.js";
+import auth from "../lib/auth-helper.js";
 import { Link as RouterLink } from "react-router-dom";
 
 export default function Users() {
@@ -21,7 +22,8 @@ export default function Users() {
   useEffect(() => {
     const abortController = new AbortController();
     const signal = abortController.signal;
-  list(signal).then((data) => {
+    const jwt = auth.isAuthenticated();
+    list(signal, jwt?.token).then((data) => {
       if (data?.error) {
         console.log(data.error);
       } else {

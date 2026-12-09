@@ -31,11 +31,11 @@ const MainRouter = () => {
                         <Route exact path="/projects" element={<Projects />} />
                         <Route exact path="/services" element={<Services />} />
                         <Route exact path="/contact" element={<Contact />} />
-                        <Route path="/users" element={<Users />} />
+                        <Route path="/users" element={<PrivateRoute adminOnly><Users /></PrivateRoute>} />
                         <Route path="/signup" element={<Signup />} />
                         <Route path="/signin" element={<Signin />} />
                         <Route path="/user/edit/:userId" element={<PrivateRoute><EditProfile /></PrivateRoute>} />
-                        <Route path="/user/:userId" element={<Profile/>}/>
+                        <Route path="/user/:userId" element={<PrivateRoute><Profile /></PrivateRoute>} />
                         <Route path="/education/new" element={<PrivateRoute adminOnly><NewEducation /></PrivateRoute>} />
                         <Route path="/education/edit/:educationId" element={<PrivateRoute adminOnly><EditEducation /></PrivateRoute>} />
                         <Route path="/project/new" element={<PrivateRoute adminOnly><NewProject /></PrivateRoute>} />

@@ -40,9 +40,10 @@ export default function Signin() {
     setValues({ ...values, [name]: event.target.value });
   };
 
-  const { from } = location.state || {
-    from: { pathname: "/" },
-  };
+  const from =
+    typeof location.state?.from === "string"
+      ? location.state.from
+      : location.state?.from?.pathname || "/";
 
  
 const { redirectToReferrer } = values;

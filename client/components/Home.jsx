@@ -1,5 +1,11 @@
+import auth from "../lib/auth-helper.js";
 import { Link } from 'react-router-dom';
+
+
+
 function Home() {
+  const projectsPath = auth.isAuthenticated() ? "/projects" : "/signin";
+
   return (
     <section id="home" className="hero">
       <div className="hero-text">
@@ -18,8 +24,21 @@ function Home() {
         </p>
 
         <div className="hero-buttons">
-          <Link className="button primary" to="/projects">View My Projects</Link>
-          <Link className="button secondary" to="/about">About Me</Link>
+          <Link
+            className="button primary"
+            to={auth.isAuthenticated() ? "/projects" : "/signin"}
+            state={!auth.isAuthenticated() ? { from: { pathname: "/projects" } } : undefined}
+          >
+            View My Projects
+          </Link>
+
+          <Link
+            className="button secondary"
+            to={auth.isAuthenticated() ? "/about" : "/signin"}
+            state={!auth.isAuthenticated() ? { from: { pathname: "/about" } } : undefined}
+          >
+            About Me
+          </Link>
         </div>
       </div>
 
