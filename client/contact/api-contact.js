@@ -1,4 +1,6 @@
-const API_BASE = "/api/contacts";
+const API_BASE = import.meta.env.DEV
+  ? "/api/contacts"
+  : `${import.meta.env.VITE_API_URL}/api/contacts`;
 
 const handleResponse = async (response) => {
   const data = await response.json();

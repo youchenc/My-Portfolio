@@ -64,7 +64,7 @@ export default function Layout() {
         >
           <Box
             component="img"
-            src="/MyProjects/Logo.png"
+            src="/MyProjects/logo-128.avif"
             alt="Logo"
             className="logo"
           />

@@ -1,3 +1,11 @@
+#Ignore specific files
+node_modules/
+.env
+.env.*
+
+#Ignore except for .env.example
+!.env.example
+
 # Logs
 logs
 *.log
